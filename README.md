@@ -21,10 +21,10 @@ Tiene que estar abierto **el backend y el frontend a la vez** (dos ventanas de c
 
 Abra **PowerShell**, vaya a la carpeta donde guardará el proyecto y ejecute **en orden**.
 
-**Importante:** en la siguiente línea, `USUARIO` es solo un **ejemplo**. Debe sustituirlo por el **nombre de usuario u organización real de GitHub** donde esté el repo, o pegar la URL completa que copie desde GitHub (botón verde **Code** → HTTPS). Ejemplo real: `https://github.com/mi-org/FiduEncuesta.git`.
+**Importante:** use la URL **real** del repositorio en GitHub (botón **Code** → HTTPS). Repositorio del proyecto: **[github.com/juanpablo-castiblanco/FiduEncuesta](https://github.com/juanpablo-castiblanco/FiduEncuesta)** (créelo vacío en GitHub antes del primer `push`; véase [Repositorio en GitHub](#repositorio-en-github)).
 
 ```powershell
-git clone https://github.com/USUARIO/FiduEncuesta.git
+git clone https://github.com/juanpablo-castiblanco/FiduEncuesta.git
 cd FiduEncuesta
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -104,6 +104,46 @@ Más abajo está la guía **larga** paso a paso: **«Ejecución paso a paso desd
 - Python 3.11+
 - Node.js 18+ y npm (solo para la interfaz React en `frontend/`)
 - Consola: **PowerShell** o **Símbolo del sistema** en Windows; **Terminal** en Linux o macOS.
+
+---
+
+## Repositorio en GitHub
+
+Organización / cuenta de referencia: **[juanpablo-castiblanco](https://github.com/juanpablo-castiblanco)**.
+
+En su máquina el proyecto ya tiene **Git inicializado**, rama **`main`** y un **commit inicial** (sin remoto hasta que usted publique).
+
+### Publicar el código por primera vez
+
+1. Entre en GitHub e inicie sesión con una cuenta que pueda crear repositorios bajo [juanpablo-castiblanco](https://github.com/juanpablo-castiblanco) (miembro de la organización o su usuario personal, según corresponda).
+2. **New repository** / **Nuevo repositorio**: nombre sugerido `FiduEncuesta`, **público o privado** según prefiera, **sin** marcar “Add a README” (el proyecto ya trae archivos).
+3. En **PowerShell**, en la carpeta del proyecto:
+
+```powershell
+cd D:\Proyectos\Fiduciaria\FiduEncuesta
+git remote add origin https://github.com/juanpablo-castiblanco/FiduEncuesta.git
+git push -u origin main
+```
+
+Si Git pide autenticación, use un **[Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)** como contraseña (GitHub ya no acepta la contraseña de la cuenta para HTTPS).
+
+Si aparece error porque `origin` ya existe:
+
+```powershell
+git remote set-url origin https://github.com/juanpablo-castiblanco/FiduEncuesta.git
+git push -u origin main
+```
+
+### Ajustar autor de los commits (opcional)
+
+Si desea que sus commits muestren su nombre y correo reales:
+
+```powershell
+git config user.name "Su Nombre"
+git config user.email "su-email@ejemplo.com"
+```
+
+(Omita `--global` para aplicar solo a este repositorio.)
 
 ---
 
