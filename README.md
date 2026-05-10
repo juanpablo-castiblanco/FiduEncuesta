@@ -111,27 +111,60 @@ Más abajo está la guía **larga** paso a paso: **«Ejecución paso a paso desd
 
 Organización / cuenta de referencia: **[juanpablo-castiblanco](https://github.com/juanpablo-castiblanco)**.
 
-En su máquina el proyecto ya tiene **Git inicializado**, rama **`main`** y un **commit inicial** (sin remoto hasta que usted publique).
+En su máquina el proyecto ya tiene **Git inicializado**, rama **`main`**, commits listos y, en muchos equipos, el remoto **`origin`** apuntando a  
+`https://github.com/juanpablo-castiblanco/FiduEncuesta.git`.
+
+### Por qué «no me ayuda a subir» desde el editor o la IA
+
+Subir código exige **tu identidad en GitHub** (usuario + **token personal** o llave SSH). Eso **solo lo puede hacer tu sesión** en la consola o el navegador. Ni Cursor ni un script remoto pueden inventar esa contraseña/token por seguridad. Si ves **«Operación no permitida en esta plataforma»**, Git intentó abrir el login en el navegador y falló: ejecute el `push` en **PowerShell fuera del IDE** o use un **[Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)** cuando pida contraseña.
+
+La organización puede tener **repositorios privados** o ninguno público aún ([página de la org](https://github.com/juanpablo-castiblanco)): hace falta permiso para **crear** el repo `FiduEncuesta` ahí (un administrador de la org puede crearlo y darle acceso).
 
 ### Publicar el código por primera vez
 
-1. Entre en GitHub e inicie sesión con una cuenta que pueda crear repositorios bajo [juanpablo-castiblanco](https://github.com/juanpablo-castiblanco) (miembro de la organización o su usuario personal, según corresponda).
-2. **New repository** / **Nuevo repositorio**: nombre sugerido `FiduEncuesta`, **público o privado** según prefiera, **sin** marcar “Add a README” (el proyecto ya trae archivos).
-3. En **PowerShell**, en la carpeta del proyecto:
+1. En GitHub, cree el repositorio vacío **`FiduEncuesta`** bajo la cuenta u organización que corresponda (**sin** README ni `.gitignore` generados por GitHub).
+2. Abra **PowerShell de Windows** (mejor que la terminal integrada si falla el login), vaya al proyecto y suba:
 
 ```powershell
 cd D:\Proyectos\Fiduciaria\FiduEncuesta
-git remote add origin https://github.com/juanpablo-castiblanco/FiduEncuesta.git
-git push -u origin main
+git remote -v
 ```
 
-Si Git pide autenticación, use un **[Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)** como contraseña (GitHub ya no acepta la contraseña de la cuenta para HTTPS).
+Si **no** aparece `origin` o la URL es incorrecta:
 
-Si aparece error porque `origin` ya existe:
+```powershell
+git remote add origin https://github.com/juanpablo-castiblanco/FiduEncuesta.git
+```
+
+Si `origin` ya existe pero apunta mal:
 
 ```powershell
 git remote set-url origin https://github.com/juanpablo-castiblanco/FiduEncuesta.git
+```
+
+Luego:
+
+```powershell
 git push -u origin main
+```
+
+- **Usuario:** su usuario de GitHub.  
+- **Contraseña:** un **Personal Access Token** (tipo **classic**, permiso `repo`), no la contraseña de la cuenta de GitHub. [Crear token en GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token).
+
+También puede usar **SSH** si tiene llaves configuradas:
+
+```powershell
+git remote set-url origin git@github.com:juanpablo-castiblanco/FiduEncuesta.git
+git push -u origin main
+```
+
+### Script opcional (solo ejecuta el push)
+
+En la raíz del repo existe **`scripts/push-a-github.ps1`**. Clic derecho → **Ejecutar con PowerShell** o:
+
+```powershell
+cd D:\Proyectos\Fiduciaria\FiduEncuesta
+powershell -ExecutionPolicy Bypass -File .\scripts\push-a-github.ps1
 ```
 
 ### Ajustar autor de los commits (opcional)
