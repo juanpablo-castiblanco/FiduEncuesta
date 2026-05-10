@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Responder · {{ survey.title }}{% endblock %}
+{% block body %}
+<header>
+  <h1>{{ survey.title }}</h1>
+  {% if survey.description %}<p class="meta">{{ survey.description }}</p>{% endif %}
+</header>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+{% if not questions %}
+<p class="meta">Esta encuesta aún no tiene preguntas configuradas.</p>
+{% else %}
+<form method="post" action="{{ url_for('submit_survey_public_form', survey_id=survey.id) }}">
+  {% for q in questions %}
+  <fieldset>
+    <legend>{{ q.prompt }}</legend>
+    {% for opt in q.options %}
+    <label class="option">
+      <input type="radio" name="q_{{ q.id }}" value="{{ opt.id }}" {% if loop.first %}required{% endif %}>
+      {{ opt.label }}
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+  <button type="submit">Enviar respuestas</button>
+</form>
+{% endif %}
+
+<p class="nav"><a href="{{ url_for('survey_results_public', survey_id=survey.id) }}">Ver resultados agregados</a></p>
+{% endblock %}

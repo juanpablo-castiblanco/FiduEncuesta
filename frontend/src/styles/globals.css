@@ -1,0 +1,4 @@
+/* Entrada Tailwind única (capa styles/); variables de tema futuras pueden vivir aquí. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

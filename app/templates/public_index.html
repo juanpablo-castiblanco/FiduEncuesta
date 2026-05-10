@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Vista pública · FiduEncuesta{% endblock %}
+{% block body %}
+<header>
+  <h1>Vista pública (HTML)</h1>
+  <p class="meta">Interfaz mínima para responder encuestas y ver resultados con gráficos (Chart.js).</p>
+</header>
+
+<section style="margin-bottom: 1.5rem;">
+  <h2 style="font-size: 1.05rem;">Cómo usarla</h2>
+  <ol class="meta">
+    <li>Crea una encuesta y preguntas con la <strong>API REST</strong> (<code>/docs</code>).</li>
+    <li>Añade opciones de respuesta vía API o script (el formulario HTML necesita opciones por pregunta).</li>
+    <li>Abre <code>/public/surveys/&lt;id&gt;</code> sustituyendo <code>&lt;id&gt;</code> por el número de encuesta.</li>
+    <li>Tras enviar el formulario, el navegador redirige a resultados con barras y tablas.</li>
+  </ol>
+</section>
+
+<section style="margin-bottom: 1.5rem;">
+  <h2 style="font-size: 1.05rem;">Ejemplo de consumo JSON (mismos datos)</h2>
+  <p class="meta">Los resultados agregados están también en:</p>
+  <pre style="background:#f5f5f5;padding:0.75rem;border-radius:6px;overflow:auto;font-size:0.85rem;">GET /api/v1/surveys/{id}/results</pre>
+  <p class="meta">Ejemplo con <code>fetch</code> desde la consola del navegador (mismo origen):</p>
+  <pre style="background:#f5f5f5;padding:0.75rem;border-radius:6px;overflow:auto;font-size:0.85rem;">fetch('/api/v1/surveys/1/results')
+  .then(r => r.json())
+  .then(console.log)</pre>
+</section>
+
+<p class="meta">Documentación interactiva de la API: <a href="/docs">/docs</a></p>
+{% endblock %}
